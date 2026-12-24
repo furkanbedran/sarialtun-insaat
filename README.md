@@ -12,3 +12,9 @@ Proje başına bir JPEG veya PNG (3 MB) ve görsel açıklaması desteklenir. Ka
 
 Playwright ve axe-core kurulu, /usr/bin/chromium bulunan ortamda derlemeden sonra TEST_EMAIL ortam değişkenine site sahibinin e-postasını vererek `node test.cjs` çalıştırın. Testler geçici bellek ve taklit kimlik kullanır. Gerçek giriş ve kalıcılık için Sites yayını sonrasında /admin üzerinden bir proje kaydedip yeniden açın, gizli pencerede panel erişimini kontrol edin. Yayın için Sites proje sahibinin dağıtım ve herkese açık erişim yetkileri gerekir. Kaynak kodun GitHub'a gönderilmesi Sites dağıtımını tetiklemez.
 Panelde Firma logoları bölümünden siyah ve beyaz zeminli özgün JPEG dosyalarını ayrı ayrı yayınlayabilirsiniz. Bu dosyalar derlemedeki logolara göre önceliklidir.
+
+## Cloudflare Pages
+
+Cloudflare panelinde Workers & Pages → Create application → Pages → Import an existing Git repository üzerinden furkanbedran/sarialtun-insaat deposuna erişim verin. Proje adı `sarialtuninsaat`, dal `main`, çerçeve None, derleme `node pages.mjs`, çıktı klasörü `pages`. Kök dizini değiştirmeyin. Save and Deploy ile başlatın. İsim doluysa pages.mjs içindeki adresi tahsis edilen adrese göre düzeltin.
+
+Pages, görselleri ve sayfayı kendi alan adından sunar. /admin mevcut Sites girişine yönlendirir. Projeler, logolar ve proje fotoğrafları yalnızca herkese açık okuma yollarından alınır. Mevcut Sites yayınını açık tutun. Son kontrolde /api/projects JSON döndürmeli ve /admin Sites oturumuna gitmelidir. Pages Functions çağrıları Workers planı kotasını tüketir.

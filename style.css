@@ -28,7 +28,6 @@ button,.btn{cursor:pointer;border:1px solid #999;background:white;color:#151515;
 .btn,button[aria-pressed=true],button:hover{background:var(--gold);border-color:var(--gold)}
 .ghost{background:#0005;color:white;border-color:#fffb}
 .btn:hover{background:#e2cb8b;color:black}
-.credit{position:absolute;right:20px;bottom:14px;background:#000a;padding:2px 8px}
 .split,.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:4vw;align-items:center}
 .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:34px;align-items:start}
 #galeri,#hizmetler{background:#f5f5f3}
@@ -56,3 +55,30 @@ nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:24px;backg
 .brand{font-size:1rem}.brand img{width:42px}
 }
 .admin h1{font-size:3rem}.admin summary{cursor:pointer}.admin input[type=checkbox]{display:inline;width:auto}
+#anasayfa{background-size:cover;background-position:64% center;background-image:linear-gradient(90deg,#100c08dc,#160d0873 38%,transparent 75%),url(/hero.webp)}
+#galeri{background:#171711;color:white}
+#galeri .label{color:#dbc27b}
+#hizmetler{background:#faf8f3}
+.homes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.idea{position:relative;padding:0;border:none;color:white;overflow:hidden;text-align:left;background:#29241c}
+.idea img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
+.idea span{position:absolute;inset:auto 0 0;padding:60px 6% 5%;background:linear-gradient(transparent,#100b06d9);font:clamp(1.4rem,2.4vw,2.5rem) Georgia,serif}
+.idea:focus-visible{outline:3px solid white;outline-offset:5px}
+#photos:empty{display:none}
+@media(max-width:700px){
+.homes{grid-template-columns:1fr;gap:16px}
+#anasayfa{background-image:linear-gradient(90deg,#100c08ad,#160d0844),linear-gradient(transparent,#100c0890),url(/hero.webp);background-position:72% center}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#anasayfa>*{animation:enter .8s both}
+#anasayfa p{animation-delay:.15s}
+#anasayfa .actions{animation-delay:.3s}
+.idea,#kurumsal>*,#hizmetler article,#iletisim>*,section h2{transition:opacity .75s,transform .75s}
+.waiting:not(:focus-within){transform:translateY(32px);opacity:0}
+.idea:nth-child(even){transition-delay:.1s}
+.idea img{transition:transform .75s}
+.idea:is(:hover,:focus-visible) img{transform:scale(1.055)}
+dialog[open]{animation:enter .3s}
+}

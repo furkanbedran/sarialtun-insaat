@@ -99,6 +99,35 @@ fetch('/api/projects').then(async r => {
   render()
   if (!form) {
     for (const p of projects) if (p.photo) $('#photos').append(photo(p))
-    if (!$('#photos').children.length) $('#photos').append(element('p','Henüz proje fotoğrafı yayımlanmadı.'))
   }
 }).catch(() => {list.textContent = 'Proje bilgileri yüklenemedi. Lütfen tekrar deneyin.'})
+
+if (!form) {
+  document.querySelectorAll('.idea').forEach(button => {
+    button.onclick = () => {
+      const img = button.querySelector('img')
+      $('dialog img').src = img.src
+      $('dialog img').alt = img.alt
+      $('dialog p').textContent = button.textContent
+      $('dialog').showModal()
+    }
+  })
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.classList.remove('waiting')
+        observer.unobserve(entry.target)
+      }
+    }, {rootMargin:'0px 0px -4% 0px'})
+    document.querySelectorAll('.idea, #kurumsal > *, #hizmetler article, #iletisim > *, section h2').forEach(node => {
+      if (node.getBoundingClientRect().top > innerHeight) {
+        node.classList.add('waiting')
+        observer.observe(node)
+      }
+    })
+  }
+}
+document.querySelectorAll('[data-logo]').forEach(img => {
+  img.onload = () => {img.hidden = false}
+  img.src = img.dataset.logo
+})
