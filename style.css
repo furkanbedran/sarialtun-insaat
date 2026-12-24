@@ -55,3 +55,4 @@ nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:24px;backg
 .actions{gap:9px}.btn,button{padding:12px;font-size:.9rem}
 .brand{font-size:1rem}.brand img{width:42px}
 }
+.admin h1{font-size:3rem}.admin summary{cursor:pointer}.admin input[type=checkbox]{display:inline;width:auto}

@@ -11,3 +11,4 @@ Proje başına bir JPEG veya PNG (3 MB) ve görsel açıklaması desteklenir. Ka
 ## Test ve yayın
 
 Playwright ve axe-core kurulu, /usr/bin/chromium bulunan ortamda derlemeden sonra TEST_EMAIL ortam değişkenine site sahibinin e-postasını vererek `node test.cjs` çalıştırın. Testler geçici bellek ve taklit kimlik kullanır. Gerçek giriş ve kalıcılık için Sites yayını sonrasında /admin üzerinden bir proje kaydedip yeniden açın, gizli pencerede panel erişimini kontrol edin. Yayın için Sites proje sahibinin dağıtım ve herkese açık erişim yetkileri gerekir. Kaynak kodun GitHub'a gönderilmesi Sites dağıtımını tetiklemez.
+Panelde Firma logoları bölümünden siyah ve beyaz zeminli özgün JPEG dosyalarını ayrı ayrı yayınlayabilirsiniz. Bu dosyalar derlemedeki logolara göre önceliklidir.

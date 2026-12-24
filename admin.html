@@ -1,11 +1,16 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Proje yönetimi | Sarıaltun İnşaat</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
 <body><main class="admin"><a href="/">Siteye dön</a> · <a target="_top" href="/signout-with-chatgpt?return_to=/">Çıkış</a>
-<h1>Projeler</h1>
+<h1>Yönetim</h1>
+<details><summary>Firma logoları</summary>
+<form id="logos"><label>Logo seçin<select name="color"><option value="black">Siyah zeminli (üst menü)</option><option value="white">Beyaz zeminli (alt bölüm)</option></select></label>
+<label>Özgün JPEG (en fazla 3 MB)<input required type="file" name="logo" accept="image/jpeg"></label>
+<button>Logoyu yayınla</button></form></details>
+<h2>Projeler</h2>
 <form id="edit"><label>Proje adı<input name="title" required maxlength="90"></label>
 <label>Durum<select name="status"><option>Devam eden</option><option>Tamamlanan</option></select></label>
 <label>Açıklama<textarea name="description" required maxlength="1500"></textarea></label>
 <label>Galeri fotoğrafı (JPEG veya PNG, en fazla 3 MB)<input type="file" name="image" accept="image/jpeg,image/png"></label>
-<label>Fotoğraf açıklaması<input name="alt" maxlength="130"></label>
+<label>Fotoğraf açıklaması (fotoğraf varsa zorunlu)<input name="alt" maxlength="130"></label>
 <label><input type="checkbox" name="remove"> Mevcut fotoğrafı kaldır</label>
 <button type="submit">Kaydet ve yayınla</button> <button type="reset">Yeni proje</button></form>
 <p role="status"></p><div id="list"></div></main></body></html>

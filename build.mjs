@@ -6,7 +6,6 @@ for(const [url,file,type] of [['/','index.html','text/html'],['/admin','admin.ht
 for(const color of ['black','white']){
   const file=color+'.jpg'
   if(existsSync(file)) assets['/'+file]=['image/jpeg',readFileSync(file,'base64')]
-  assets['/'][1]=assets['/'][1].replace('{{'+color+'}}',existsSync(file)?'<img alt="" src="/'+file+'">':'')
 }
 mkdirSync('dist/server',{recursive:true})
 mkdirSync('dist/.openai',{recursive:true})

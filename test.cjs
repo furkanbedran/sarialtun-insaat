@@ -4,6 +4,7 @@ const assert = require('node:assert/strict')
 const worker = require('./dist/server/index.js').default
 const files = new Map()
 const BUCKET = {
+ async head(key){return files.get(key)},
  async list(){return {objects:[...files.keys()].filter(k=>k.startsWith('projects/')).map(key=>({key}))}},
  async put(key,body,meta){files.set(key,{body,json:()=>JSON.parse(body),...meta});return {}},
  async get(key){return files.get(key)},
@@ -59,7 +60,7 @@ server.listen(0,'127.0.0.1',async()=>{
  await p.click('[type=submit]')
  await p.waitForSelector('article')
  await p.getByText('Düzenle').click()
- await p.selectOption('select','Tamamlanan')
+ await p.selectOption('[name=status]','Tamamlanan')
  await p.click('[type=submit]')
  await p.waitForSelector('article')
  assert.equal((await (await fetch(base+'/api/projects')).json())[0].status,'Tamamlanan')
@@ -72,6 +73,14 @@ server.listen(0,'127.0.0.1',async()=>{
  await p.getByText('Sil',{exact:true}).click()
  await p.waitForSelector('#list p')
  assert.equal(files.size,0)
+ const logo=new FormData()
+ logo.set('color','black')
+ logo.set('logo',new Blob([await p.screenshot({type:'jpeg'})]),'test.jpg')
+ const upload=()=>fetch(base+'/api/logo',{method:'POST',headers:{origin:base,'X-CMS':'1'},body:logo})
+ assert.equal((await upload()).status,200)
+ assert((await (await fetch(base)).text()).includes('/logos/black.jpg'))
+ loggedIn=false
+ assert.equal((await upload()).status,403)
  console.log('CMS OK')
  }finally{await browser.close();server.close()}
 })

@@ -58,7 +58,7 @@ async function save(method,id='',body) {
   const out = $('[role=status]')
   out.textContent = 'İşleniyor…'
   try {
-    const res = await fetch('/api/projects/'+id,{method,body,headers:{'X-CMS':'1'}})
+    const res = await fetch(body?.has('logo')?'/api/logo':'/api/projects/'+id,{method,body,headers:{'X-CMS':'1'}})
     if (!res.ok) throw Error()
     location.reload()
   } catch {
@@ -66,6 +66,10 @@ async function save(method,id='',body) {
   }
 }
 if (form) {
+  $('#logos').onsubmit = event => {
+    event.preventDefault()
+    save('POST','',new FormData(event.target))
+  }
   form.onreset = () => delete form.dataset.id
   form.onsubmit = event => {
     event.preventDefault()

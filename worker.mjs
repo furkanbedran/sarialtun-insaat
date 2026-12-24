@@ -23,6 +23,20 @@ export default {async fetch(request,env) {
   if (read && path === '/admin' && !await authorized(request)) {
     return reply('<!doctype html><html lang="tr"><meta charset="utf-8"><title>Yönetici girişi</title><h1>Yönetici girişi</h1><a target="_top" href="/signin-with-chatgpt?return_to=/admin">ChatGPT ile oturum aç</a><p>Yalnızca site sahibine açıktır.</p></html>','text/html',403)
   }
+  if (read && path === '/') {
+    let html = assets['/'][1].replaceAll('{{origin}}',origin)
+    for(const color of ['black','white']) {
+      const key = color+'.jpg'
+      const logo = await db.head('logos/'+key)
+      const src = logo ? '/logos/'+key+'?v='+logo.etag : '/'+key
+      html = html.replace('{{'+color+'}}',logo || assets['/'+key] ? '<img alt="" src="'+src+'">' : '')
+    }
+    return reply(html,'text/html')
+  }
+  if (read && ['/logos/black.jpg','/logos/white.jpg'].includes(path)) {
+    const logo = await db.get(path.slice(1))
+    return logo ? reply(logo.body,'image/jpeg') : error(404)
+  }
   if (read && Object.hasOwn(assets,path)) {
     const [type,data] = assets[path]
     return reply(type.startsWith('image/')?Uint8Array.from(atob(data),c=>c.charCodeAt(0)):data.replaceAll('{{origin}}',origin),type)
@@ -44,8 +58,19 @@ export default {async fetch(request,env) {
     const file = await db.get(path.slice(1))
     return file ? reply(file.body,file.httpMetadata.contentType) : error(404)
   }
-  if (!path.startsWith('/api/projects/') || !['POST','DELETE'].includes(request.method)) return error(404)
+  if ((path !== '/api/logo' && !path.startsWith('/api/projects/')) || !['POST','DELETE'].includes(request.method)) return error(404)
   if (request.headers.get('origin') !== origin || request.headers.get('X-CMS') !== '1' || !await authorized(request)) return error(403)
+  if(path === '/api/logo') {
+    if(request.method !== 'POST' || !Number(request.headers.get('content-length')) || Number(request.headers.get('content-length'))>3100000) return error(400)
+    const data = await request.formData().catch(()=>null)
+    const color = data?.get('color')
+    const logo = data?.get('logo')
+    if(!['black','white'].includes(color) || !logo?.size || logo.size>3000000) return error(400)
+    const bytes = new Uint8Array(await logo.arrayBuffer())
+    if(![255,216,255].every((v,i)=>bytes[i]===v)) return error(400)
+    await db.put('logos/'+color+'.jpg',bytes,{httpMetadata:{contentType:'image/jpeg'}})
+    return reply('OK')
+  }
   const id = path.slice(14)
   if (id && !uuid.test(id)) return error(400)
   const key = 'projects/'+(id || crypto.randomUUID())
