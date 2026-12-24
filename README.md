@@ -18,3 +18,5 @@ Panelde Firma logoları bölümünden siyah ve beyaz zeminli özgün JPEG dosyal
 Cloudflare panelinde Workers & Pages → Create application → Pages → Import an existing Git repository üzerinden furkanbedran/sarialtun-insaat deposuna erişim verin. Proje adı `sarialtuninsaat`, dal `main`, çerçeve None, derleme `node pages.mjs`, çıktı klasörü `pages`. Kök dizini değiştirmeyin. Save and Deploy ile başlatın. İsim doluysa pages.mjs içindeki adresi tahsis edilen adrese göre düzeltin.
 
 Pages, görselleri ve sayfayı kendi alan adından sunar. /admin mevcut Sites girişine yönlendirir. Projeler, logolar ve proje fotoğrafları yalnızca herkese açık okuma yollarından alınır. Mevcut Sites yayınını açık tutun. Son kontrolde /api/projects JSON döndürmeli ve /admin Sites oturumuna gitmelidir. Pages Functions çağrıları Workers planı kotasını tüketir.
+
+Pages derlemesinde özgün `black.jpg` ve `white.jpg` dosyaları yedek olarak sunulur. CMS'deki geçerli logo önceliklidir; logo yoksa, alınamıyorsa veya özgün iki logodan birinin yanlış renk alanına yüklendiği dosya özetiyle kesin olarak saptanırsa ilgili özgün dosya kullanılır. Bu işlem CMS'deki kayıtları değiştirmez.

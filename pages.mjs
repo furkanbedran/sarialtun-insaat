@@ -1,6 +1,6 @@
 import {copyFileSync, mkdirSync, writeFileSync, readFileSync} from 'node:fs'
 mkdirSync('pages',{recursive:true})
-for(const file of ['hero.webp','ev1.webp','ev2.webp','ev3.webp','style.css','app.js']) copyFileSync(file,'pages/'+file)
+for(const file of ['hero.webp','ev1.webp','ev2.webp','ev3.webp','style.css','app.js','black.jpg','white.jpg']) copyFileSync(file,'pages/'+file)
 const origin = 'https://sarialtuninsaat.pages.dev'
 const html = readFileSync('index.html','utf8').replaceAll('{{origin}}',origin)
   .replace(/\{\{(black|white)\}\}/g,'<img hidden alt="" data-logo="/logos/$1.jpg">')
