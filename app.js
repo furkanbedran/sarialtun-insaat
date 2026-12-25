@@ -12,7 +12,7 @@ function photo(p) {
   button.className = 'photo'
   const image = new Image()
   image.loading = 'lazy'
-  image.src = '/photos/' + p.photo
+  image.src = p.image || '/photos/' + p.photo
   image.alt = p.alt
   button.append(image)
   button.onclick = () => {
@@ -29,7 +29,7 @@ function render() {
   for (const p of projects) {
     if (!form && p.status !== $('[aria-pressed=true]').dataset.status) continue
     const card = element('article','')
-    if (p.photo && !form) card.append(photo(p))
+    if ((p.image || p.photo) && !form) card.append(photo(p))
     card.append(element('h3',p.title), element('p',p.description))
     if (form) {
       const edit = element('button','Düzenle')
@@ -98,7 +98,7 @@ fetch('/api/projects').then(async r => {
   projects = await r.json()
   render()
   if (!form) {
-    for (const p of projects) if (p.photo) $('#photos').append(photo(p))
+    for (const p of projects) if (p.image || p.photo) $('#photos').append(photo(p))
   }
 }).catch(() => {list.textContent = 'Proje bilgileri yüklenemedi. Lütfen tekrar deneyin.'})
 

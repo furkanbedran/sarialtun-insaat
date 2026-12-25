@@ -20,3 +20,7 @@ Cloudflare panelinde Workers & Pages → Create application → Pages → Import
 Pages, görselleri ve sayfayı kendi alan adından sunar. /admin mevcut Sites girişine yönlendirir. Projeler, logolar ve proje fotoğrafları yalnızca herkese açık okuma yollarından alınır. Mevcut Sites yayınını açık tutun. Son kontrolde /api/projects JSON döndürmeli ve /admin Sites oturumuna gitmelidir. Pages Functions çağrıları Workers planı kotasını tüketir.
 
 Pages derlemesinde özgün `black.jpg` ve `white.jpg` dosyaları yedek olarak sunulur. CMS'deki geçerli logo önceliklidir; logo yoksa, alınamıyorsa veya özgün iki logodan birinin yanlış renk alanına yüklendiği dosya özetiyle kesin olarak saptanırsa ilgili özgün dosya kullanılır. Bu işlem CMS'deki kayıtları değiştirmez.
+
+## Yeni Cloudflare Pages yönetim paneli
+
+Yeni panel eski Sites veri kaynağını silmez. Cloudflare Pages üretim ortamında ayrı `INSAAT` KV bağlaması ve `ADMIN_PASSWORD_HASH` adlı secret gerekir. Secret biçimi UUID tuzu, iki nokta ve PBKDF2-SHA256 100000 iterasyon 32 bayt hex sonucudur. Düz şifreyi veya özeti GitHub'a eklemeyin. Bağlamalar eksikse mevcut site ve eski yönetim yönlendirmesi aynen çalışır. İlk kaydetme eski herkese açık proje listesini temel alır; eski panelle aynı anda düzenleme yapmayın. Yeni panelin ayarları KV'de saklanır; mevcut Sites yayını bağımsız şekilde korunur. KV güncellemeleri farklı bölgelerde gecikmeli görülebilir. Görseller en fazla 5 MB; biriken medyaları KV kotasına göre takip edin.
